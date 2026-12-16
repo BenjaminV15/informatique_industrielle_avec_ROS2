@@ -35,6 +35,8 @@ Prise en compte du décalage du stylo : Le support de stylo P étant solidaire d
 
 Résolution sur la chaîne gauche : À partir de l'articulation active A1 et de la position du stylo P, l'équation de fermeture géométrique est mise sous forme trigonométrique puis résolue par substitution de tangente de l'arc moitié (t = tan(q1 / 2)), ce qui fournit deux racines candidates q1,+ et q1,-. Pour chaque branche, on calcule la position de A2 et l'orientation de la barre.
 
+Voici le code utilisé pour notre Modèle Géométrique Inverse (MGI) : 
+
 .. code-block:: matlab
 
    function [solutions, q_schema, valide] = MGI_pantographe_2(xP, yP, l0, l1, l2, l3, l4, dx, dy)
@@ -134,3 +136,6 @@ Afin de choisir la bonne configuration pour notre système 5 barres, nous avons 
 
 .. figure:: resources/img/config_MGI.png
    :align: center
+
+Afin de confirmer que notre Modèle Géométrique Direct est bon et corresponfd bien à notre système 5 barres, nous avaons rentré les valeurs de q1 et q4 pour qu'il nous clacul la position du stylo afin de la comparer avec les coordonnées initiales rentreés dans le MGI et nous obtenosn ceci :
+

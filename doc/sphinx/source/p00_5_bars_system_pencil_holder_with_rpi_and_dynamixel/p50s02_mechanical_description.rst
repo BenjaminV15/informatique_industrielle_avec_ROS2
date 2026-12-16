@@ -141,3 +141,5 @@ Afin de confirmer que notre Modèle Géométrique Direct est bon et corresponfd 
 
 .. figure:: resources/img/verif_MGD.png
    :align: center
+
+Les coordonnées imposées au départ étaient de 70mm et 180mm, nous pouvons donc valider notre modèle du mécansisme à 5 barres, grâce à cette vérification entre le MGD et le MGI.

@@ -16,7 +16,7 @@ Ci-dessous, le mécanisme à 5 barres en question :
 .. figure:: resources/img/img1.jpg
    :align: center
 
-   .. figure:: resources/img/img2.jpg
+.. figure:: resources/img/img2.jpg
    :align: center
 
 

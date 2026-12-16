@@ -13,17 +13,10 @@ La plateforme expérimentale du système à 5 barres est constituée des éléme
 
 Ci-dessous, le mécanisme à 5 barres en question : 
 
-.. list-table::
-   :widths: 50 50
-   :class: borderless
+.. figure:: resources/img/img1.jpg
+   :align: center
 
-   * - .. container:: rotate-90
-
-          .. image:: resources/img/img1.jpg
-             :width: 80%
-             :alt: Vue 1 du système
-     - .. image:: resources/img/img2.jpg
-          :width: 80%
-          :alt: Vue 2 du système
+   .. figure:: resources/img/img2.jpg
+   :align: center
 
 

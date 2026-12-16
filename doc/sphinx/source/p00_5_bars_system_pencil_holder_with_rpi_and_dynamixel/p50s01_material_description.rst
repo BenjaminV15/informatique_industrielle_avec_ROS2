@@ -20,10 +20,10 @@ Ci-dessous, le mécanisme à 5 barres en question :
    * - .. container:: rotate-90
 
           .. image:: resources/img/img1.jpg
-             :width: 100%
-             :alt: Vue pivotée de img1
+             :width: 80%
+             :alt: Vue 1 du système
      - .. image:: resources/img/img2.jpg
-          :width: 100%
-          :alt: Vue de img2
+          :width: 80%
+          :alt: Vue 2 du système
 
 

@@ -33,7 +33,7 @@ Pour établir le Modèle Géométrique Inverse (MGI) du mécanisme à 5 barres a
 
 Prise en compte du décalage du stylo : Le support de stylo P étant solidaire de la barre A2A3 (avec les décalages locaux dx = -16 mm et dy = 21 mm), nous avons modélisé le triangle rigide (A2, A3, P) qui tourne avec la barre l2. On en déduit la distance effective L = racine carrée de ((l2 + dx)² + dy²) et l'angle interne beta = atan2(dy, l2 + dx) pour relier la position cible (xP, yP) aux articulations voisines.
 
-Résolution sur la chaîne gauche : À partir de l'articulation active A1 et de la position du stylo P, l'équation de fermeture géométrique est mise sous forme trigonométrique puis résolue par substitution de tangente de l'arc moitié (t = tan(q1 / 2)), ce qui fournit deux racines candidates q1,+ et q1,-. Pour chaque branche, on calcule la position de A2 et l'orientation de la barre.
+Résolution sur la chaîne gauche : À partir de l'articulation active A1 et de la position du stylo P, l'équation de fermeture géométrique est mise sous forme trigonométrique, puis résolue par substitution de tangente de l'arc moitié (t = tan(q1 / 2)), ce qui fournit deux racines candidates q1,+ et q1,-. Pour chaque branche, on calcule la position de A2 et l'orientation de la barre.
 
 Voici le code utilisé pour notre Modèle Géométrique Inverse (MGI) : 
 
@@ -132,14 +132,14 @@ Voici le code utilisé pour notre Modèle Géométrique Inverse (MGI) :
    end
 
 
-Afin de choisir la bonne configuration pour notre système 5 barres, nous avons choisi des coordonnées cibles pour la pointe de notre stylo et nous les avons rentré dans le MGI afin d'obtenir les quatre configurations possibles avec un affiche graphique. Cela nous a donc permis de prendre l'option où l'on a q1+ et q4-. En voici la représentation : 
+Afin de choisir la bonne configuration pour notre système 5 barres, nous avons choisi des coordonnées cibles pour la pointe de notre stylo et nous les avons rentrées dans le MGI afin d'obtenir les quatre configurations possibles avec un affichage graphique. Cela nous a donc permis de prendre l'option où l'on a q1+ et q4-. En voici la représentation : 
 
 .. figure:: resources/img/config_MGI.png
    :align: center
 
-Afin de confirmer que notre Modèle Géométrique Direct est bon et corresponfd bien à notre système 5 barres, nous avons rentré les valeurs de q1 et q4 pour qu'il nous clacul la position du stylo afin de la comparer avec les coordonnées initiales rentreés dans le MGI et nous obtenons ceci :
+Afin de confirmer que notre Modèle Géométrique Direct est bon et correspond bien à notre système 5 barres, nous avons rentré les valeurs de q1 et q4 pour qu'il nous calcule la position du stylo, afin de la comparer avec les coordonnées initiales rentrées dans le MGI, et nous obtenons ceci :
 
 .. figure:: resources/img/verif_MGD.png
    :align: center
 
-Les coordonnées imposées au départ étaient de 70mm et 180mm, nous pouvons donc valider notre modèle du mécansisme à 5 barres, grâce à cette vérification entre le MGD et le MGI.
+Les coordonnées imposées au départ étaient de 70mm et 180 mm ; nous pouvons donc valider notre modèle du mécanisme à 5 barres grâce à cette vérification entre le MGD et le MGI.

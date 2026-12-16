@@ -13,11 +13,21 @@ Description mécanique de la plateforme système 5 barres
 .. figure:: resources/img/schema_cinematique.svg
    :align: center
 
-Démarche d'obtention du MGI (pantographe 5 barres)
-----------------------------------------------------
+Comment le Modèle Géométrique Direct (MGD) a été établi ??
+----------------------------
 
-Modèle Géométrique Inverse (MGI)
-================================
+Pour trouver le Modèle Géométrique Direct (MGD) du mécanisme à 5 barres, on part des angles articulaires des actionneurs (et des longueurs l0 = 137,98 mm, l1 = 80 mm, l2 = 157 mm, l3 = 147 mm et l4 = 79 mm) pour remonter pas à pas jusqu'à la position (xP, yP) du support de stylo P dans le repère fixe (x0, y0).
+
+1. Position des articulations intermédiaires A2 et A4 : à partir de A1(0, 0) et de l'angle q1, on calcule la position de A2 ; à partir de A5(l0, 0) et de l'angle q4, on calcule la position de A4.
+
+2. Fermeture de la boucle cinématique en A3 : les barres A2A3 (longueur l2) et A3A4 (longueur l3) se rejoignent en A3. On détermine l'intersection des cercles de centre A2 (rayon l2) et de centre A4 (rayon l3), puis on retient la solution correspondant à la configuration réelle du montage (coude vers le haut), ce qui donne également l'orientation q2 de la barre A2A3.
+
+3. Prise en compte du décalage du stylo P : le support de stylo étant solidaire de la barre A2A3 avec les décalages locaux dx = -16 mm et dy = 21 mm, on utilise la distance effective L = racine carrée de ((l2 + dx)² + dy²) et l'angle interne beta = atan2(dy, l2 + dx) avec l'orientation q2 pour obtenir les coordonnées (xP, yP) du stylo.
+
+4. Contrôle de faisabilité : on vérifie que la distance entre A2 et A4 reste compatible avec les longueurs l2 et l3 afin que la boucle cinématique soit fermée.
+
+Démarche d'obtention du Modèle Géométrique Inverse (MGI) :
+----------------------------------------------------
 
 Pour établir le Modèle Géométrique Inverse (MGI) du mécanisme à 5 barres articulées en A1(0, 0) et A5(l0, 0) (avec l0 = 137,98 mm, l1 = 80 mm, l2 = 157 mm, l3 = 147 mm et l4 = 79 mm), nous avons décomposé la géométrie en chaînes cinématiques et résolu les équations de fermeture analytiquement à l'aide de la méthode de la tangente de l'arc moitié.
 
@@ -118,3 +128,9 @@ Résolution sur la chaîne gauche : À partir de l'articulation active A1 et de 
        q_schema = solutions(1, :);
        valide   = any(~isnan(solutions(:, 1)));
    end
+
+
+Afin de choisir la bonne configuration pour notre système 5 barres, nous avons choisi des coordonnées cibles pour la pointe de notre stylo et nous les avons rentré dans le MGI afin d'obtenir les quatre configurations possibles avec un affiche graphique. Cela nous a donc permis de prendre l'option où l'on a q1+ et q4-. En voici la représentation : 
+
+.. figure:: resources/img/config_MGI.png
+   :align: center

@@ -13,9 +13,15 @@ La plateforme expérimentale du système à 5 barres est constituée des éléme
 
 Ci-dessous, le mécanisme à 5 barres en question : 
 
-.. figure:: resources/img/img1.jpg
-   :align: center
+.. list-table::
+   :widths: 50 50
+   :class: borderless
 
-   .. figure:: resources/img/img2.jpg
-   :align: center
+   * - .. image:: resources/img/img1.jpg
+          :width: 100%
+          :alt: Vue de la plateforme matérielle du système 5 barres
+     - .. image:: resources/img/img2.jpg
+          :width: 100%
+          :alt: Deuxième vue de la plateforme matérielle
+
 

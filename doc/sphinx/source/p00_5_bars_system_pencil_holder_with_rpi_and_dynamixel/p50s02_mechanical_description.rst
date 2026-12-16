@@ -16,13 +16,30 @@ Description mécanique de la plateforme système 5 barres
 Démarche d'obtention du MGI (pantographe 5 barres)
 ----------------------------------------------------
 
-Pour établir le Modèle Géométrique Inverse (MGI) du mécanisme à 5 barres articulées en :math:`A_1(0, 0)` et :math:`A_5(l_0, 0)` (avec :math:`l_0 = 137{,}98\text{ mm}`, :math:`l_1 = 80\text{ mm}`, :math:`l_2 = 157\text{ mm}`, :math:`l_3 = 147\text{ mm}` et :math:`l_4 = 79\text{ mm}`), nous avons décomposé la géométrie en chaînes cinématiques et résolu les équations de fermeture analytiquement à l'aide de la tangente de l'arc moitié[cite: 22].
+Modèle Géométrique Inverse (MGI)
+================================
 
-* **Prise en compte du décalage du stylo :** Le support de stylo :math:`P` étant solidaire de la barre :math:`A_2 A_3` (avec les décalages locaux :math:`dx = -16\text{ mm}` et :math:`dy = 21\text{ mm}`), nous avons modélisé le triangle rigide :math:`(A_2, A_3, P)` qui tourne avec la barre :math:`l_2`[cite: 22]. On en déduit la distance effective :math:`L = \sqrt{(l_2 + dx)^2 + dy^2}` et l'angle interne :math:`\beta = \operatorname{atan2}(dy, l_2 + dx)` pour relier la position cible :math:`(x_P, y_P)` aux articulations voisines.
-* **Résolution sur la chaîne gauche :** À partir de l'articulation active :math:`A_1` et de la position du stylo :math:`P`, l'équation de fermeture géométrique est mise sous forme trigonométrique puis résolue par substitution de tangente de l'arc moitié (:math:`t = \tan(q_1 / 2)`), ce qui fournit deux racines candidates :math:`q_{1,+}` et :math:`q_{1,-}`[cite: 22]. Pour chaque branche, on calcule la position de :math:`A_2`, l'orientation de la barre :math:`A_2 A_3`, puis la position de l'articulation passive :math:`A_3`.
-* **Résolution sur la chaîne droite :** Pour chaque position de :math:`A_3` obtenue précédemment, on écrit la fermeture de la chaîne :math:`A_5 \to A_4 \to A_3` depuis :math:`A_5(l_0, 0)` et on applique la même méthode de l'arc moitié pour obtenir deux solutions :math:`q_{4,+}` et :math:`q_{4,-}`, soit jusqu'à **4 configurations** :math:`(q_{1,\pm}, q_{4,\pm})`[cite: 22].
-* **Normalisation, validation et sélection :** Tous les angles sont normalisés dans :math:`[-\pi, \pi]` via ``atan2(sin(q), cos(q))`` et contrôlés en réinjectant les solutions dans le MGD. Enfin, la configuration retenue correspond au montage physique initial.
+Pour établir le Modèle Géométrique Inverse (MGI) du mécanisme à 5 barres articulées en
+:math:`A_1(0, 0)` et :math:`A_5(l_0, 0)` (avec :math:`l_0 = 137{,}98\text{ mm}`,
+:math:`l_1 = 80\text{ mm}`, :math:`l_2 = 157\text{ mm}`, :math:`l_3 = 147\text{ mm}` et
+:math:`l_4 = 79\text{ mm}`), nous avons décomposé la géométrie en chaînes cinématiques et
+résolu les équations de fermeture analytiquement à l'aide de la méthode de la tangente de
+l'arc moitié.
 
+* **Prise en compte du décalage du stylo :** Le support de stylo :math:`P` étant solidaire de
+  la barre :math:`A_2 A_3` (avec les décalages locaux :math:`d_x = -16\text{ mm}` et
+  :math:`d_y = 21\text{ mm}`), nous avons modélisé le triangle rigide :math:`(A_2, A_3, P)`
+  qui tourne avec la barre :math:`l_2`. On en déduit la distance effective
+  :math:`L = \sqrt{(l_2 + d_x)^2 + d_y^2}` et l'angle interne
+  :math:`\beta = \operatorname{atan2}(d_y, l_2 + d_x)` pour relier la position cible
+  :math:`(x_P, y_P)` aux articulations voisines.
+
+* **Résolution sur la chaîne gauche :** À partir de l'articulation active :math:`A_1` et de
+  la position du stylo :math:`P`, l'équation de fermeture géométrique est mise sous forme
+  trigonométrique puis résolue par substitution de tangente de l'arc moitié
+  (:math:`t = \tan(q_1 / 2)`), ce qui fournit deux racines candidates :math:`q_{1,+}` et
+  :math:`q_{1,-}`. Pour chaque branche, on calcule la position de :math:`A_2` et
+  l'orientation de la barre.
 
 .. code-block:: matlab
 

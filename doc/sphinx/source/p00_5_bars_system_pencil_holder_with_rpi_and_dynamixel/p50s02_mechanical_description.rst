@@ -137,5 +137,7 @@ Afin de choisir la bonne configuration pour notre système 5 barres, nous avons 
 .. figure:: resources/img/config_MGI.png
    :align: center
 
-Afin de confirmer que notre Modèle Géométrique Direct est bon et corresponfd bien à notre système 5 barres, nous avaons rentré les valeurs de q1 et q4 pour qu'il nous clacul la position du stylo afin de la comparer avec les coordonnées initiales rentreés dans le MGI et nous obtenosn ceci :
+Afin de confirmer que notre Modèle Géométrique Direct est bon et corresponfd bien à notre système 5 barres, nous avons rentré les valeurs de q1 et q4 pour qu'il nous clacul la position du stylo afin de la comparer avec les coordonnées initiales rentreés dans le MGI et nous obtenons ceci :
 
+.. figure:: resources/img/verif_MGD.png
+   :align: center

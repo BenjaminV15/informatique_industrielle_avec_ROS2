@@ -19,27 +19,11 @@ Démarche d'obtention du MGI (pantographe 5 barres)
 Modèle Géométrique Inverse (MGI)
 ================================
 
-Pour établir le Modèle Géométrique Inverse (MGI) du mécanisme à 5 barres articulées en
-:math:`A_1(0, 0)` et :math:`A_5(l_0, 0)` (avec :math:`l_0 = 137{,}98\text{ mm}`,
-:math:`l_1 = 80\text{ mm}`, :math:`l_2 = 157\text{ mm}`, :math:`l_3 = 147\text{ mm}` et
-:math:`l_4 = 79\text{ mm}`), nous avons décomposé la géométrie en chaînes cinématiques et
-résolu les équations de fermeture analytiquement à l'aide de la méthode de la tangente de
-l'arc moitié.
+Pour établir le Modèle Géométrique Inverse (MGI) du mécanisme à 5 barres articulées en A1(0, 0) et A5(l0, 0) (avec l0 = 137,98 mm, l1 = 80 mm, l2 = 157 mm, l3 = 147 mm et l4 = 79 mm), nous avons décomposé la géométrie en chaînes cinématiques et résolu les équations de fermeture analytiquement à l'aide de la méthode de la tangente de l'arc moitié.
 
-* **Prise en compte du décalage du stylo :** Le support de stylo :math:`P` étant solidaire de
-  la barre :math:`A_2 A_3` (avec les décalages locaux :math:`d_x = -16\text{ mm}` et
-  :math:`d_y = 21\text{ mm}`), nous avons modélisé le triangle rigide :math:`(A_2, A_3, P)`
-  qui tourne avec la barre :math:`l_2`. On en déduit la distance effective
-  :math:`L = \sqrt{(l_2 + d_x)^2 + d_y^2}` et l'angle interne
-  :math:`\beta = \operatorname{atan2}(d_y, l_2 + d_x)` pour relier la position cible
-  :math:`(x_P, y_P)` aux articulations voisines.
+Prise en compte du décalage du stylo : Le support de stylo P étant solidaire de la barre A2A3 (avec les décalages locaux dx = -16 mm et dy = 21 mm), nous avons modélisé le triangle rigide (A2, A3, P) qui tourne avec la barre l2. On en déduit la distance effective L = racine carrée de ((l2 + dx)² + dy²) et l'angle interne beta = atan2(dy, l2 + dx) pour relier la position cible (xP, yP) aux articulations voisines.
 
-* **Résolution sur la chaîne gauche :** À partir de l'articulation active :math:`A_1` et de
-  la position du stylo :math:`P`, l'équation de fermeture géométrique est mise sous forme
-  trigonométrique puis résolue par substitution de tangente de l'arc moitié
-  (:math:`t = \tan(q_1 / 2)`), ce qui fournit deux racines candidates :math:`q_{1,+}` et
-  :math:`q_{1,-}`. Pour chaque branche, on calcule la position de :math:`A_2` et
-  l'orientation de la barre.
+Résolution sur la chaîne gauche : À partir de l'articulation active A1 et de la position du stylo P, l'équation de fermeture géométrique est mise sous forme trigonométrique puis résolue par substitution de tangente de l'arc moitié (t = tan(q1 / 2)), ce qui fournit deux racines candidates q1,+ et q1,-. Pour chaque branche, on calcule la position de A2 et l'orientation de la barre.
 
 .. code-block:: matlab
 

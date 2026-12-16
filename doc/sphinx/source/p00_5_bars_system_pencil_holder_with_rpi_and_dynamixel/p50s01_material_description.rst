@@ -17,11 +17,13 @@ Ci-dessous, le mécanisme à 5 barres en question :
    :widths: 50 50
    :class: borderless
 
-   * - .. image:: resources/img/img1.jpg
-          :width: 100%
-          :alt: Vue de la plateforme matérielle du système 5 barres
+   * - .. container:: rotate-90
+
+          .. image:: resources/img/img1.jpg
+             :width: 100%
+             :alt: Vue pivotée de img1
      - .. image:: resources/img/img2.jpg
           :width: 100%
-          :alt: Deuxième vue de la plateforme matérielle
+          :alt: Vue de img2
 
 
